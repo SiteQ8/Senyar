@@ -95,6 +95,10 @@ test('search works in English and Arabic', () => {
   assert.ok(core.searchControls(b, 'كلمات المرور').some((c) => c.id === 'AM 19'));
   assert.ok(core.searchControls(b, 'كلمات المرور').length > 3);
   assert.deepEqual(core.searchControls(b, 'am19').map((c) => c.id), ['AM 19']);
+  assert.deepEqual(core.searchControls(b, 'IM 8').map((c) => c.id), ['IM 8'], 'a number with its space, as the page writes it');
+  assert.deepEqual(core.searchControls(b, 'am-17').map((c) => c.id), ['AM 17']);
+  assert.ok(core.searchControls(b, 'A.5.5').some((c) => c.id === 'IM 8'), 'a reference is still searched as text');
+  assert.deepEqual(core.searchControls(b, 'IM 8', { domain: 'NS' }), []);
   assert.ok(core.searchControls(b, '', { domain: 'ns', baseline: true }).every((c) => c.domain === 'NS' && c.baseline));
 });
 

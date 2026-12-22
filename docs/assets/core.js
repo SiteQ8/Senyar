@@ -193,13 +193,15 @@ export function searchControls(bundle, query, opts = {}) {
   const q = arabicFold(String(query || '')).trim();
   // Arabic terms match without a leading definite article or attached preposition, so the article never blocks a match.
   const terms = q.split(/\s+/).filter(Boolean).map((w) => (w.length > 4 ? w.replace(/^(\u0648\u0627\u0644|\u0628\u0627\u0644|\u0643\u0627\u0644|\u0641\u0627\u0644|\u0644\u0644|\u0627\u0644)/, '') : w));
-  const exact = normalizeId(query);
+  // A control number, typed as the Standard writes it or without the space, is that control and nothing else.
+  const id = normalizeId(query);
+  const exact = id && idx.controls.has(id) ? id : null;
   const domain = opts.domain ? String(opts.domain).toUpperCase() : null;
   return bundle.controls.filter((c) => {
     if (domain && c.domain !== domain) return false;
     if (typeof opts.baseline === 'boolean' && c.baseline !== opts.baseline) return false;
+    if (exact) return c.id === exact;
     if (!terms.length) return true;
-    if (exact && c.id === exact) return true;
     const hay = idx.hay.get(c.id);
     return terms.every((t) => hay.includes(t));
   });
