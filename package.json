@@ -10,7 +10,6 @@
     "test": "node --test test/*.test.mjs",
     "preflight": "node scripts/preflight.mjs",
     "mcp": "node mcp/server.mjs",
-    "set-name": "node scripts/set-name.mjs",
     "verify-source": "python3 tools/verify_nia_source.py"
   },
   "engines": { "node": ">=18" },

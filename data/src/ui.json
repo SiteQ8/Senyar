@@ -5,7 +5,7 @@
   },
   "tagline": {
     "en": "A working register for Qatar's National Information Assurance Standard",
-    "ar": "سجل عمل تفاعلي لمعيار تأمين المعلومات الوطنية في دولة قطر"
+    "ar": "سجل عمل لمعيار تأمين المعلومات الوطنية في دولة قطر"
   },
   "tab.register": {
     "en": "Register",
@@ -37,11 +37,11 @@
   },
   "scope.title": {
     "en": "Rate the scope",
-    "ar": "صنّف النطاق"
+    "ar": "صنف النطاق"
   },
   "scope.help": {
-    "en": "Rate the assets in scope under the National Data Classification Policy. The Standard's requirements follow from these ratings.",
-    "ar": "صنّف الأصول المشمولة بالنطاق وفق سياسة تصنيف البيانات الوطنية لأن متطلبات المعيار تُبنى على هذا التصنيف."
+    "en": "Rate the assets in scope under the National Data Classification Policy. What the Standard requires follows from these ratings.",
+    "ar": "صنف الأصول التي يشملها النطاق وفق سياسة تصنيف البيانات الوطنية، فمتطلبات المعيار تبنى على هذا التصنيف."
   },
   "scope.aggregate": {
     "en": "Aggregate level",
@@ -57,7 +57,7 @@
   },
   "scope.none": {
     "en": "None at these ratings",
-    "ar": "لا يوجد عند هذا التصنيف"
+    "ar": "لا شيء عند هذا التصنيف"
   },
   "index.title": {
     "en": "Domains",
@@ -65,15 +65,15 @@
   },
   "index.all": {
     "en": "All domains",
-    "ar": "جميع المجالات"
+    "ar": "المجالات كلها"
   },
   "search.label": {
     "en": "Search",
     "ar": "البحث"
   },
   "search.placeholder": {
-    "en": "Search controls, IDs or mapped references",
-    "ar": "ابحث في الضوابط أو المعرّفات أو المراجع المقابلة"
+    "en": "Search by word, control number or reference",
+    "ar": "ابحث بكلمة أو برقم ضابط أو مرجع"
   },
   "filter.label": {
     "en": "Show",
@@ -93,15 +93,15 @@
   },
   "filter.open": {
     "en": "Open gaps",
-    "ar": "الفجوات المفتوحة"
+    "ar": "الفجوات القائمة"
   },
   "filter.unassessed": {
     "en": "Not assessed",
-    "ar": "غير المقيّمة"
+    "ar": "لم تقيم بعد"
   },
   "count.showing": {
     "en": "Showing {n} of {total} controls",
-    "ar": "الضوابط المعروضة {n} من {total}"
+    "ar": "المعروض {n} من {total} ضابطا"
   },
   "badge.baseline": {
     "en": "Baseline",
@@ -157,19 +157,19 @@
   },
   "status.unassessed": {
     "en": "Not assessed",
-    "ar": "لم يُقيَّم"
+    "ar": "لم يقيم بعد"
   },
   "status.implemented": {
     "en": "Implemented",
-    "ar": "مطبّق"
+    "ar": "مطبق"
   },
   "status.partial": {
     "en": "Partially implemented",
-    "ar": "مطبّق جزئيًا"
+    "ar": "مطبق جزئيا"
   },
   "status.missing": {
     "en": "Not implemented",
-    "ar": "غير مطبّق"
+    "ar": "غير مطبق"
   },
   "status.na": {
     "en": "Not applicable",
@@ -188,12 +188,12 @@
     "ar": "أين الدليل ومن المسؤول عنه؟"
   },
   "note.needReason": {
-    "en": "Record why this does not apply",
-    "ar": "سجّل سبب عدم الانطباق"
+    "en": "Write down why this does not apply",
+    "ar": "اكتب سبب عدم الانطباق"
   },
   "official.page": {
     "en": "Official text, page {p}",
-    "ar": "النص الرسمي صفحة {p}"
+    "ar": "النص الرسمي، الصفحة {p}"
   },
   "source.note": {
     "en": "Source note",
@@ -205,7 +205,7 @@
   },
   "domain.na": {
     "en": "This domain does not apply",
-    "ar": "هذا المجال غير منطبق"
+    "ar": "لا ينطبق هذا المجال"
   },
   "domain.naReason": {
     "en": "Reason the domain does not apply",
@@ -221,15 +221,15 @@
   },
   "empty.search": {
     "en": "No controls match. Clear the search or pick another filter.",
-    "ar": "لا توجد ضوابط مطابقة لذا امسح البحث أو اختر عامل تصفية آخر."
+    "ar": "لا توجد ضوابط مطابقة، فامسح البحث أو اختر تصفية أخرى."
   },
   "cw.intro": {
-    "en": "Find the NIA controls behind each ISO/IEC 27001:2022 clause or Annex A control and each NIST CSF 2.0 subcategory. The mapping is this project's own analysis, not an official NCSA mapping.",
-    "ar": "اعثر على ضوابط المعيار المقابلة لكل بند أو ضابط في ISO/IEC 27001:2022 ولكل فئة فرعية في NIST CSF 2.0 علمًا بأن هذه المقابلة اجتهاد من هذا المشروع وليست مقابلة رسمية من الوكالة الوطنية للأمن السيبراني."
+    "en": "Find the NIA controls that match each ISO/IEC 27001:2022 clause or Annex A control and each NIST CSF 2.0 subcategory. The mapping is our own analysis, not an official NCSA mapping.",
+    "ar": "ابحث عن ضوابط المعيار التي تقابل كل بند أو ضابط في ISO/IEC 27001:2022 وكل فئة فرعية في NIST CSF 2.0، وهذه المقابلة اجتهاد منا وليست مقابلة رسمية من الوكالة الوطنية للأمن السيبراني."
   },
   "cw.filter": {
     "en": "Filter by reference or title",
-    "ar": "صفِّ حسب المرجع أو العنوان"
+    "ar": "تصفية بحسب المرجع أو العنوان"
   },
   "cw.clauses": {
     "en": "Clauses 4 to 10",
@@ -245,11 +245,11 @@
   },
   "cw.coverage": {
     "en": "{n} of {total} references have NIA controls mapped",
-    "ar": "المراجع التي تقابلها ضوابط في المعيار {n} من {total}"
+    "ar": "المراجع التي لها ما يقابلها في المعيار {n} من {total}"
   },
   "pd.intro": {
-    "en": "Obligations under Law No. 13 of 2016 that sit beside the NIA Standard, summarized from the English text NCSA publishes. The Arabic text in the Official Gazette is authoritative.",
-    "ar": "التزامات القانون رقم (13) لسنة 2016 التي ترافق معيار تأمين المعلومات الوطنية ملخصة من النص الإنجليزي الذي تنشره الوكالة الوطنية للأمن السيبراني علمًا بأن النص العربي المنشور في الجريدة الرسمية هو المعتمد."
+    "en": "The duties under Law No. 13 of 2016 that sit beside the NIA Standard, summarized from the English text NCSA publishes. The Arabic text in the Official Gazette is the authoritative one.",
+    "ar": "هذه التزامات القانون رقم (13) لسنة 2016 التي ترافق معيار تأمين المعلومات الوطنية، لخصناها من النص الإنجليزي الذي تنشره الوكالة الوطنية للأمن السيبراني، والمعتمد هو النص العربي المنشور في الجريدة الرسمية."
   },
   "pd.article": {
     "en": "Article {a}",
@@ -320,8 +320,8 @@
     "ar": "تقرير الجاهزية"
   },
   "rep.generated": {
-    "en": "Prepared {date}",
-    "ar": "أُعدّ في {date}"
+    "en": "Dated {date}",
+    "ar": "بتاريخ {date}"
   },
   "rep.scope": {
     "en": "Scope ratings",
@@ -341,7 +341,7 @@
   },
   "rep.unassessed": {
     "en": "Baseline controls not yet assessed",
-    "ar": "ضوابط أساسية لم تُقيَّم بعد"
+    "ar": "ضوابط أساسية لم تقيم بعد"
   },
   "rep.noBaseline": {
     "en": "Ratings of 0 on all three attributes need no baseline controls.",
@@ -349,7 +349,7 @@
   },
   "rep.domains": {
     "en": "By domain",
-    "ar": "حسب المجال"
+    "ar": "بحسب المجال"
   },
   "rep.col.domain": {
     "en": "Domain",
@@ -380,16 +380,16 @@
     "ar": "يحتاج إلى عمل"
   },
   "rep.deadlines": {
-    "en": "Time-bound duties",
-    "ar": "التزامات مرتبطة بمهل زمنية"
+    "en": "Duties with a deadline",
+    "ar": "التزامات لها مهل محددة"
   },
   "rep.gaps": {
-    "en": "Gaps to close, in priority order",
-    "ar": "الفجوات الواجب سدها حسب الأولوية"
+    "en": "Gaps in order of priority",
+    "ar": "الفجوات مرتبة بحسب الأولوية"
   },
   "rep.noGaps": {
-    "en": "No open gaps at the current ratings.",
-    "ar": "لا توجد فجوات مفتوحة وفق التصنيف الحالي."
+    "en": "No gaps at the current ratings.",
+    "ar": "لا توجد فجوات عند التصنيف الحالي."
   },
   "rep.more": {
     "en": "{n} more in the Excel export",
@@ -397,27 +397,27 @@
   },
   "gap.baseline-missing": {
     "en": "Baseline control not implemented",
-    "ar": "ضابط أساسي غير مطبّق"
+    "ar": "ضابط أساسي غير مطبق"
   },
   "gap.baseline-partial": {
     "en": "Baseline control partially implemented",
-    "ar": "ضابط أساسي مطبّق جزئيًا"
+    "ar": "ضابط أساسي مطبق جزئيا"
   },
   "gap.baseline-unassessed": {
     "en": "Baseline control not assessed",
-    "ar": "ضابط أساسي لم يُقيَّم"
+    "ar": "ضابط أساسي لم يقيم بعد"
   },
   "gap.additional-shortfall": {
-    "en": "Adopt {n} more additional controls from the risk assessment",
-    "ar": "اعتمد ضوابط إضافية أخرى وفق تقييم المخاطر عددها {n}"
+    "en": "{n} more additional controls to adopt from the risk assessment",
+    "ar": "اعتمد {n} أخرى من الضوابط الإضافية وفق تقييم المخاطر"
   },
   "gap.adopted-open": {
     "en": "Adopted additional control not fully implemented",
-    "ar": "ضابط إضافي معتمد لم يُطبّق بالكامل"
+    "ar": "ضابط إضافي معتمد لم يكتمل تطبيقه"
   },
   "gap.na-unjustified": {
-    "en": "Marked not applicable without a reason",
-    "ar": "مصنّف غير منطبق دون ذكر السبب"
+    "en": "Marked as not applicable with no reason given",
+    "ar": "غير منطبق ولم يذكر السبب"
   },
   "gap.priority": {
     "en": "Priority {p}",
@@ -448,32 +448,32 @@
     "ar": "مسح التقييم"
   },
   "exp.clearConfirm": {
-    "en": "Clear every rating, status and note stored in this browser?",
-    "ar": "هل تريد مسح جميع التصنيفات والحالات والملاحظات المحفوظة في هذا المتصفح؟"
+    "en": "Clear every rating, state and note kept in this browser?",
+    "ar": "هل تريد مسح التصنيفات والحالات والملاحظات المحفوظة في هذا المتصفح كلها؟"
   },
   "exp.openConfirm": {
     "en": "Replace the current assessment with this file?",
-    "ar": "هل تريد استبدال التقييم الحالي بهذا الملف؟"
+    "ar": "هل تريد أن يحل هذا الملف محل التقييم الحالي؟"
   },
   "exp.badFile": {
     "en": "This file is not an assessment from this tool.",
-    "ar": "هذا الملف ليس ملف تقييم صادرًا عن هذه الأداة."
+    "ar": "هذا الملف ليس تقييما صادرا عن هذه الأداة."
   },
   "exp.privacy": {
     "en": "Your assessment stays in this browser. Nothing is sent anywhere.",
-    "ar": "يبقى تقييمك في هذا المتصفح ولا يُرسل إلى أي جهة."
+    "ar": "يبقى تقييمك في هذا المتصفح ولا يرسل إلى أي جهة."
   },
   "exp.storageOff": {
     "en": "This browser is not keeping data, so save the assessment file before you leave.",
-    "ar": "لا يحتفظ هذا المتصفح بالبيانات لذا احفظ ملف التقييم قبل المغادرة."
+    "ar": "هذا المتصفح لا يحتفظ بالبيانات، فاحفظ ملف التقييم قبل أن تغادر."
   },
   "flash.imported": {
     "en": "Assessment loaded",
-    "ar": "تم تحميل التقييم"
+    "ar": "اكتمل تحميل التقييم"
   },
   "flash.cleared": {
     "en": "Assessment cleared",
-    "ar": "تم مسح التقييم"
+    "ar": "مسح التقييم"
   },
   "xl.soa": {
     "en": "SoA",
@@ -489,7 +489,7 @@
   },
   "xl.id": {
     "en": "ID",
-    "ar": "المعرّف"
+    "ar": "المعرف"
   },
   "xl.domain": {
     "en": "Domain",
@@ -564,24 +564,24 @@
     "ar": "عن الأداة"
   },
   "about.what": {
-    "en": "An independent, open source tool for working through the National Information Assurance Standard v2.1 issued by Qatar's National Cyber Security Agency.",
-    "ar": "أداة مستقلة مفتوحة المصدر للعمل على معيار تأمين المعلومات الوطنية الإصدار 2.1 الصادر عن الوكالة الوطنية للأمن السيبراني في دولة قطر."
+    "en": "An independent tool for working through the National Information Assurance Standard v2.1, issued by Qatar's National Cyber Security Agency.",
+    "ar": "أداة مستقلة للعمل على معيار تأمين المعلومات الوطنية الإصدار 2.1 الصادر عن الوكالة الوطنية للأمن السيبراني في دولة قطر."
   },
   "about.how": {
-    "en": "Rate your scope, then work through each control. The tool applies the Standard's own rules: every baseline control once any rating reaches 1, and one or two additional controls in each applicable domain at ratings of 2 or 3.",
-    "ar": "صنّف نطاقك ثم انتقل إلى الضوابط واحدًا تلو الآخر فتطبق الأداة قواعد المعيار نفسه أي جميع الضوابط الأساسية متى بلغ أي تصنيف المستوى 1 وضابطًا أو ضابطين إضافيين في كل مجال منطبق عند المستويين 2 و3."
+    "en": "Rate your scope, then work through the controls one by one. The tool applies the Standard's own rules: every baseline control once any rating reaches 1, and one or two additional controls in each applicable domain at ratings of 2 or 3.",
+    "ar": "صنف نطاقك ثم انتقل بين الضوابط واحدا بعد الآخر، وتطبق الأداة قواعد المعيار نفسه، فتلزمك الضوابط الأساسية كلها متى بلغ أي تصنيف المستوى 1، ويلزمك معها ضابط إضافي أو ضابطان في كل مجال منطبق عند المستويين 2 و3."
   },
   "about.source": {
-    "en": "The Standard belongs to NCSA. Control IDs, baseline marks and page numbers follow NCSA's official English text of May 2023. Summaries, crosswalks and notes are this project's own work and are kept apart from the official text.",
-    "ar": "تملك الوكالة الوطنية للأمن السيبراني هذا المعيار بينما تستند معرّفات الضوابط وعلامات الضوابط الأساسية وأرقام الصفحات في هذه الأداة إلى النص الإنجليزي الرسمي الصادر في مايو 2023 أما الملخصات والمقابلات والملاحظات فهي عمل خاص بهذا المشروع مفصول عن النص الرسمي."
+    "en": "The Standard belongs to NCSA. Control numbers, baseline marks and page numbers follow its official English text of May 2023. The summaries, mappings and notes are our own work and are kept apart from the official text.",
+    "ar": "المعيار ملك للوكالة الوطنية للأمن السيبراني، وأرقام الضوابط وعلامات الضوابط الأساسية وأرقام الصفحات من نصه الإنجليزي الرسمي الصادر في مايو 2023، أما الملخصات والمقابلات والملاحظات فمن عملنا ومفصولة عن النص الرسمي."
   },
   "about.disclaimer": {
-    "en": "Not affiliated with or endorsed by NCSA. Use it as a working aid and rely on the official documents for compliance decisions.",
-    "ar": "لا ترتبط هذه الأداة بالوكالة الوطنية للأمن السيبراني ولا تحظى باعتمادها لذا استخدمها أداةً مساعدة واعتمد على الوثائق الرسمية في قرارات الامتثال."
+    "en": "Not affiliated with or endorsed by NCSA. Use it to help with the work, and rely on the official documents for compliance decisions.",
+    "ar": "لا صلة لهذه الأداة بالوكالة الوطنية للأمن السيبراني ولم تعتمدها الوكالة، فاستعن بها في العمل واعتمد على الوثائق الرسمية في قرارات الامتثال."
   },
   "about.mcp": {
-    "en": "AI agents can query the same data through the bundled MCP server. The README explains the setup.",
-    "ar": "يمكن لوكلاء الذكاء الاصطناعي الاستعلام عن البيانات نفسها عبر خادم MCP المرفق ويشرح ملف README طريقة إعداده."
+    "en": "The tool comes with an MCP server, so an assistant that supports the protocol can read the same data. The README explains the setup.",
+    "ar": "مع الأداة خادم MCP يقرأ منه أي مساعد ذكي يدعم هذا البروتوكول البيانات نفسها، وطريقة إعداده في ملف README."
   },
   "about.sources": {
     "en": "Official sources",
@@ -592,16 +592,16 @@
     "ar": "ملاحظات على النص الرسمي"
   },
   "about.appendix": {
-    "en": "The Appendix A physical control tables are referenced by page, not reproduced.",
-    "ar": "يُشار إلى جداول الضوابط المادية في الملحق (أ) برقم الصفحة ولا تُنقل نصوصها."
+    "en": "The physical control tables in Appendix A are pointed to by page and are not copied.",
+    "ar": "جداول الضوابط المادية في الملحق (أ) يشار إليها برقم الصفحة ولا تنقل نصوصها."
   },
   "about.code": {
-    "en": "Source code",
-    "ar": "الشفرة المصدرية"
+    "en": "Code on GitHub",
+    "ar": "الشيفرة على GitHub"
   },
   "footer.license": {
-    "en": "Open source under the MIT licence. The NIA Standard belongs to NCSA.",
-    "ar": "مفتوح المصدر بترخيص MIT ومعيار تأمين المعلومات الوطنية ملك للوكالة الوطنية للأمن السيبراني."
+    "en": "MIT licence. The NIA Standard belongs to NCSA.",
+    "ar": "برخصة MIT، ومعيار تأمين المعلومات الوطنية ملك للوكالة الوطنية للأمن السيبراني."
   },
   "tabs.label": {
     "en": "Sections",
@@ -629,7 +629,7 @@
   },
   "mini.unsaved": {
     "en": "Browser storage is off, so work is not saved",
-    "ar": "تخزين المتصفح معطّل لذا لا يُحفظ العمل"
+    "ar": "تخزين المتصفح متوقف، فلا يحفظ العمل"
   },
   "scope.toImplement": {
     "en": "To implement",
@@ -649,15 +649,15 @@
   },
   "index.tipAdd": {
     "en": ", additional adopted {a} of {req}",
-    "ar": " والإضافية المعتمدة {a} من {req}"
+    "ar": "، والإضافية المعتمدة {a} من {req}"
   },
   "about.nameTitle": {
     "en": "About the name",
     "ar": "عن الاسم"
   },
   "about.name": {
-    "en": "Senyar (سنيار) is a word from the Gulf's maritime heritage, still alive in Qatar, for boats setting out to sea together. Meeting the Standard is a voyage every organisation in Qatar makes, and this register is open so they can make it together.",
-    "ar": "سنيار كلمة من التراث البحري في الخليج ما زالت حاضرة في قطر وتعني خروج السفن إلى البحر معًا وكذلك فإن الامتثال للمعيار رحلة تخوضها كل جهة في قطر لذا جاء هذا السجل مفتوحًا لتخوضها الجهات معًا."
+    "en": "Senyar (سنيار) is a word from the seafaring heritage of the Arabian Gulf, still used in Qatar, for boats that set out to sea together. Qatar's organisations all work to one Standard in the same way.",
+    "ar": "سنيار كلمة من التراث البحري في الخليج العربي ما زالت حاضرة في قطر، ومعناها خروج السفن إلى البحر معا، وكذلك تعمل جهات قطر كلها على معيار واحد."
   },
   "footer.version": {
     "en": "Version {v}",
@@ -669,15 +669,15 @@
   },
   "popup.title": {
     "en": "For learning and reference",
-    "ar": "لأغراض التعلم والاطلاع"
+    "ar": "للتعلم والاطلاع"
   },
   "popup.body1": {
-    "en": "Senyar is an independent, open source tool for working through Qatar's National Information Assurance Standard. It is not official, and it has no affiliation with the National Cyber Security Agency or any other authority.",
-    "ar": "سنيار أداة مستقلة مفتوحة المصدر للعمل على معيار تأمين المعلومات الوطنية في قطر وهي غير رسمية ولا صلة لها بالوكالة الوطنية للأمن السيبراني أو أي جهة أخرى."
+    "en": "Senyar is independent work by Ali AlEnezi for people who work with Qatar's National Information Assurance Standard. It does not represent the National Cyber Security Agency or any other authority.",
+    "ar": "سنيار عمل مستقل لعلي العنزي لمن يعمل على معيار تأمين المعلومات الوطنية في قطر، ولا يمثل الوكالة الوطنية للأمن السيبراني ولا أي جهة أخرى."
   },
   "popup.body2": {
-    "en": "Rely on the official Standard for any compliance decision.",
-    "ar": "اعتمد على المعيار الرسمي في أي قرار امتثال."
+    "en": "For any compliance decision, rely on the official text of the Standard.",
+    "ar": "المرجع في أي قرار امتثال هو نص المعيار الرسمي."
   },
   "popup.ack": {
     "en": "I understand",

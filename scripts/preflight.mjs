@@ -25,7 +25,6 @@ function walk(dir) {
   return out;
 }
 for (const f of walk(root)) {
-  if (/@@[A-Z_]+@@/.test(readFileSync(f, 'utf8').replaceAll('/@@[A-Z_]+@@/', ''))) problems.push(`${f.slice(root.length)} still has a name placeholder; run npm run set-name`);
 }
 const project = JSON.parse(readFileSync(join(root, 'data/src/project.json'), 'utf8'));
 const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));

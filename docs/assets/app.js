@@ -148,7 +148,7 @@ function renderIndex() {
       const done = e.baseline.implemented + e.baseline.partial / 2;
       const short = e.additional.shortfall > 0;
       const tip = e.na ? t('rep.domainNa') : t('index.tip', { n: e.baseline.implemented, total: e.baseline.total }) + (e.additional.required ? t('index.tipAdd', { a: e.additional.adopted, req: e.additional.required }) : '');
-      return `<li><a href="#d-${d.code}" data-domain="${d.code}" class="${e.na ? 'is-na' : ''}" title="${esc(tip)}"><span class="dcode">${d.code}</span><span class="dname">${esc(L(d))}</span><progress max="${Math.max(e.baseline.total, 1)}" value="${done}" aria-hidden="true"></progress><span class="${short ? 'dflag' : 'dflag is-off'}" aria-hidden="true"></span></a></li>`;
+      return `<li><a href="#d-${d.code}" data-domain="${d.code}" class="${e.na ? 'is-na' : ''}" title="${esc(tip)}"><span class="dcode">${d.code}</span><span class="dname">${esc(L(d))}</span><progress max="${Math.max(e.baseline.total, 1)}" value="${done}" aria-hidden="true"></progress><span class="dflag" aria-hidden="true">${short ? `+${e.additional.shortfall}` : ''}</span></a></li>`;
     }).join('');
     return `<h3>${esc(L(b.parts[part]))}</h3><ol>${items}</ol>`;
   }).join('');
@@ -359,7 +359,7 @@ function renderReport() {
   const bt = ev.totals.baseline;
   const tags = `${b.classification.attributes.map((at) => `<span class="rtag">${at.key}${r[at.key]}</span>`).join('')}<span class="rtag">${esc(L(ev.label))}</span><span class="rtag level-${ev.aggregate || 'none'}">${esc(ev.aggregate ? L(b.classification.aggregate[ev.aggregate]) : t('scope.none'))}</span>`;
   const ledger = ev.requirement.baseline ? `<dl class="ledger">
-      <div><dt>${esc(t('rep.baselineDone'))}</dt><dd>${bt.implemented} <span class="of">${esc(t('rep.of'))} ${bt.total}</span>${ev.readiness !== null ? ` <small>${ev.readiness}%</small>` : ''}</dd></div>
+      <div><dt>${esc(t('rep.baselineDone'))}</dt><dd>${bt.implemented} <span class="of">${esc(t('rep.of'))} ${bt.total}</span>${ev.readiness !== null ? ` <small>(${ev.readiness}%)</small>` : ''}</dd></div>
       <div><dt>${esc(t('rep.baselineGaps'))}</dt><dd>${bt.missing + bt.partial}</dd></div>
       <div><dt>${esc(t('rep.shortDomains'))}</dt><dd>${ev.totals.domainsShort}</dd></div>
       <div><dt>${esc(t('rep.unassessed'))}</dt><dd>${bt.unassessed}</dd></div></dl>` : `<p class="muted">${esc(t('rep.noBaseline'))}</p>`;

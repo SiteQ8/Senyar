@@ -39,7 +39,7 @@
   {
     "id": "iso27001",
     "en": "ISO/IEC 27001:2022, referenced by clause and control title only",
-    "ar": "ISO/IEC 27001:2022 ويُشار إليه برقم البند وعنوان الضابط فقط",
+    "ar": "ISO/IEC 27001:2022 ويشار إليه برقم البند وعنوان الضابط فقط",
     "url": "https://www.iso.org/standard/27001"
   }
 ]
