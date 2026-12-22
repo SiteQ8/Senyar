@@ -561,6 +561,9 @@ function flash(msg) {
 }
 
 /* Events */
+// A part that is drawn again loses the button that was pressed, so the new one takes the keyboard in its place.
+function keep(selector) { $(selector)?.focus({ preventScroll: true }); }
+
 function bind() {
   document.addEventListener('click', (ev) => {
     const el = ev.target.closest('button, a');
@@ -585,6 +588,7 @@ function bind() {
       renderIndex();
       renderRegister();
       renderMini();
+      keep(`[data-rate="${ds.rate}"][data-val="${ds.val}"]`);
       return;
     }
     if (ds.filter) {
@@ -608,7 +612,7 @@ function bind() {
       flashEl(o);
       return;
     }
-    if (ds.cw) { state.cw = ds.cw; renderCrosswalkShell(); renderCrosswalkList(); return; }
+    if (ds.cw) { state.cw = ds.cw; renderCrosswalkShell(); renderCrosswalkList(); keep(`[data-cw="${ds.cw}"]`); return; }
     if (ds.domain && el.closest('#dindex')) { ev.preventDefault(); scrollToDomain(ds.domain); return; }
     if (el.id === 'x-xlsx') exportXlsx();
     else if (el.id === 'x-print') printReport();
@@ -644,6 +648,7 @@ function bind() {
       setDomain(code, { na: el.checked });
       refreshDomain(code);
       if (el.checked) document.getElementById(`dn-${code}`)?.focus();
+      else keep(`[data-domain-na="${code}"]`);
       return;
     }
     if (el.id === 'dselect') {

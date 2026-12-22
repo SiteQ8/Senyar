@@ -39,3 +39,10 @@ test('README documents every MCP tool in English and Arabic', () => {
   assert.match(readme, /^## \u0628\u0627\u0644\u0639\u0631\u0628\u064A\u0629$/m);
   assert.ok((readme.match(/[\u0600-\u06FF]/g) || []).length > 800, 'README has a full Arabic section');
 });
+
+test('a part that is drawn again gives the keyboard back to the button that was pressed', () => {
+  const app = read('docs/assets/app.js');
+  assert.match(app, /if \(ds\.rate\) \{[\s\S]{0,400}?keep\(`\[data-rate=/);
+  assert.match(app, /if \(ds\.cw\) \{[^\n]*keep\(`\[data-cw=/);
+  assert.match(app, /else keep\(`\[data-domain-na=/);
+});
