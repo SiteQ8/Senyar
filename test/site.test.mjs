@@ -18,7 +18,15 @@ test('page loads only its own files under a strict CSP', () => {
   assert.ok(!/<script(?![^>]*src=)[^>]*>/.test(html), 'no inline scripts');
   assert.ok(!/style="/.test(html + read('docs/assets/app.js')), 'no inline style attributes');
   assert.ok(!/https?:\/\//.test(read('docs/assets/styles.css').replaceAll('http://www.w3.org/2000/svg', '')), 'styles load nothing external');
-  for (const m of read('docs/assets/fonts.css').matchAll(/url\('\.\.\/fonts\/([^']+)'\)/g)) assert.ok(existsSync(join(root, 'docs/fonts', m[1])), m[1]);
+  const faces = [...read('docs/assets/fonts.css').matchAll(/url\("\.\.\/about\/fonts\/([^"]+)"\)/g)];
+  assert.ok(faces.length >= 4, 'the faces are served from the site');
+  for (const m of faces) assert.ok(existsSync(join(root, 'docs/about/fonts', m[1])), m[1]);
+});
+
+test('the edges are straight: no mask, no gradient and no shadow in the style sheet', () => {
+  const css = read('docs/assets/styles.css');
+  assert.ok(!/mask|gradient|box-shadow|url\(/.test(css));
+  assert.ok(!/class="(binding|modal-edge)"/.test(read('docs/index.html') + read('docs/assets/app.js')));
 });
 
 test('every UI key used by the app exists in both languages', () => {

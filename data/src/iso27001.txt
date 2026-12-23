@@ -27,7 +27,7 @@
 10.2 | Nonconformity and corrective action | عدم المطابقة والإجراء التصحيحي
 A.5.1 | Policies for information security | سياسات أمن المعلومات
 A.5.2 | Information security roles and responsibilities | أدوار أمن المعلومات ومسؤولياته
-A.5.3 | Segregation of duties | فصل المهام
+A.5.3 | Segregation of duties | الفصل بين المهام
 A.5.4 | Management responsibilities | مسؤوليات الإدارة
 A.5.5 | Contact with authorities | التواصل مع الجهات المختصة
 A.5.6 | Contact with special interest groups | التواصل مع المجموعات المتخصصة
@@ -45,7 +45,7 @@ A.5.17 | Authentication information | معلومات المصادقة
 A.5.18 | Access rights | حقوق الوصول
 A.5.19 | Information security in supplier relationships | أمن المعلومات في العلاقة مع الموردين
 A.5.20 | Addressing information security within supplier agreements | معالجة أمن المعلومات في اتفاقيات الموردين
-A.5.21 | Managing information security in the ICT supply chain | إدارة أمن المعلومات في سلسلة توريد تقنية المعلومات والاتصالات
+A.5.21 | Managing information security in the ICT supply chain | إدارة أمن المعلومات في سلسلة إمداد تقنية المعلومات والاتصالات
 A.5.22 | Monitoring, review and change management of supplier services | مراقبة خدمات الموردين ومراجعتها وإدارة التغيير فيها
 A.5.23 | Information security for use of cloud services | أمن المعلومات عند استخدام الخدمات السحابية
 A.5.24 | Information security incident management planning and preparation | التخطيط والتحضير لإدارة حوادث أمن المعلومات
@@ -58,7 +58,7 @@ A.5.30 | ICT readiness for business continuity | جاهزية تقنية الم�
 A.5.31 | Legal, statutory, regulatory and contractual requirements | المتطلبات القانونية والتشريعية والتنظيمية والتعاقدية
 A.5.32 | Intellectual property rights | حقوق الملكية الفكرية
 A.5.33 | Protection of records | حماية السجلات
-A.5.34 | Privacy and protection of PII | الخصوصية وحماية المعلومات الشخصية
+A.5.34 | Privacy and protection of PII | الخصوصية وحماية البيانات الشخصية
 A.5.35 | Independent review of information security | المراجعة المستقلة لأمن المعلومات
 A.5.36 | Compliance with policies, rules and standards for information security | الامتثال لسياسات أمن المعلومات وقواعده ومعاييره
 A.5.37 | Documented operating procedures | إجراءات التشغيل الموثقة
@@ -91,13 +91,13 @@ A.8.4 | Access to source code | الوصول إلى الشيفرة المصدر�
 A.8.5 | Secure authentication | المصادقة الآمنة
 A.8.6 | Capacity management | إدارة السعة
 A.8.7 | Protection against malware | الحماية من البرمجيات الخبيثة
-A.8.8 | Management of technical vulnerabilities | إدارة الثغرات الفنية
+A.8.8 | Management of technical vulnerabilities | إدارة الثغرات التقنية
 A.8.9 | Configuration management | إدارة الإعدادات
 A.8.10 | Information deletion | حذف المعلومات
 A.8.11 | Data masking | تعتيم البيانات
-A.8.12 | Data leakage prevention | منع تسرب البيانات
+A.8.12 | Data leakage prevention | منع تسريب البيانات
 A.8.13 | Information backup | النسخ الاحتياطي للمعلومات
-A.8.14 | Redundancy of information processing facilities | بدائل مرافق معالجة المعلومات
+A.8.14 | Redundancy of information processing facilities | البدائل الاحتياطية لمرافق معالجة المعلومات
 A.8.15 | Logging | التسجيل
 A.8.16 | Monitoring activities | أنشطة المراقبة
 A.8.17 | Clock synchronization | مزامنة الساعات
@@ -113,7 +113,7 @@ A.8.26 | Application security requirements | متطلبات أمن التطبي�
 A.8.27 | Secure system architecture and engineering principles | مبادئ هندسة الأنظمة ومعماريتها الآمنة
 A.8.28 | Secure coding | البرمجة الآمنة
 A.8.29 | Security testing in development and acceptance | الاختبار الأمني أثناء التطوير والقبول
-A.8.30 | Outsourced development | التطوير المسند إلى جهات خارجية
+A.8.30 | Outsourced development | التطوير المسند إلى جهة خارجية
 A.8.31 | Separation of development, test and production environments | فصل بيئات التطوير والاختبار والإنتاج
 A.8.32 | Change management | إدارة التغيير
 A.8.33 | Test information | معلومات الاختبار

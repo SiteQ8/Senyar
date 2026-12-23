@@ -25,7 +25,7 @@ function t(key, vars = {}) {
   const e = state.b.ui[key];
   let s = e ? (e[state.lang] ?? e.en) : key;
   for (const [k, v] of Object.entries(vars)) s = s.split(`{${k}}`).join(String(v));
-  return s;
+  return s.replace(/NIST CSF 2\.0/g, 'NIST\u00a0CSF\u00a02.0');
 }
 const L = (o) => (o ? (o[state.lang] ?? o.en) : '');
 const nameOf = () => (state.lang === 'ar' ? state.b.project.name_ar : state.b.project.name_en);
@@ -63,7 +63,7 @@ function condText(cond) {
     return t('cond.andAbove', { x: `${m[1]}${m[2]}` });
   }).join(t('cond.or'));
 }
-const gapText = (g) => (g.kind === 'additional-shortfall' ? t('gap.additional-shortfall', { n: g.count }) : t(`gap.${g.kind}`));
+const gapText = (g) => t(g.count > 1 ? 'gap.additional-shortfall-2' : `gap.${g.kind}`);
 
 /* Chrome */
 function renderChrome() {
@@ -176,7 +176,7 @@ function controlHtml(c, agg) {
     meta.push(`<span class="cond ${on === null ? 'is-risk' : on ? 'is-on' : 'is-off'}">${esc(t('cond.applies', { cond: condText(c.cond) }))}<em>${esc(t(key))}</em></span>`);
   }
   if (c.baselineItems) meta.push(`<span class="items">${esc(t('badge.items', { items: itemsText(c.baselineItems) }))}</span>`);
-  meta.push(`<a class="page" href="${esc(nia.url)}#page=${c.page}" target="_blank" rel="noopener">${esc(t('official.page', { p: c.page }))}</a>`);
+  meta.push(`<a class="official" href="${esc(nia.url)}#page=${c.page}" target="_blank" rel="noopener">${esc(t('official.page', { p: c.page }))}</a>`);
   const notes = (c.notes || []).map((nid) => `<details class="snote"><summary>${esc(t('source.note'))}</summary><p>${esc(L(state.idx.notes.get(nid)))}</p></details>`).join('');
   const refs = [
     ...c.iso.map((r) => `<span class="chip iso" title="${esc(L(state.idx.iso.get(r)))}">${r.startsWith('A.') ? r : `ISO ${r}`}</span>`),
@@ -336,6 +336,7 @@ function renderPdppl() {
   const pd = b.pdppl;
   const src = new Map(b.sources.map((s) => [s.id, s]));
   const lawUrl = src.get('pdppl').url;
+  const nb = (s) => esc(s).replace(/ (?=\d)/g, '\u00a0');
   const tl = b.deadlines.filter((d) => ['IM 8', 'P17', 'P22'].includes(d.ref))
     .map((d) => `<li><button type="button" class="chip" ${d.ref.startsWith('P') ? `data-goto-pd="${d.ref}"` : `data-goto="${d.ref}"`}>${d.ref}</button><span>${esc(L(d))}</span></li>`).join('');
   const items = pd.obligations.map((o) => {
@@ -344,7 +345,7 @@ function renderPdppl() {
     const guide = o.guideline ? `<a href="${esc(src.get(o.guideline).url)}" target="_blank" rel="noopener">${esc(t('pd.guideline', { ref: o.guideline }))}</a>` : '';
     const nia = o.nia.length ? `<div class="obl-nia"><span>${esc(t('pd.related'))}</span>${o.nia.map((id) => `<button type="button" class="chip" data-goto="${id}">${id}</button>`).join('')}</div>` : '';
     return `<li class="obl" id="o-${o.id}"><div class="obl-h"><span class="oid">${o.id}</span><h3>${esc(L(o.title))}</h3><span class="topic">${esc(t(`pd.topic.${o.topic}`))}</span></div>
-      <p>${esc(L(o))}</p><p class="obl-meta"><a href="${esc(lawUrl)}" target="_blank" rel="noopener">${esc(arts)}</a><span class="${o.penalty ? 'pen' : 'pen none'}">${esc(pen)}</span>${guide}</p>${nia}</li>`;
+      <p>${esc(L(o))}</p><p class="obl-meta"><a href="${esc(lawUrl)}" target="_blank" rel="noopener">${nb(arts)}</a><span class="${o.penalty ? 'pen' : 'pen none'}">${nb(pen)}</span>${guide}</p>${nia}</li>`;
   }).join('');
   $('#panel-pdppl').innerHTML = `<div class="panel-head"><h2>${esc(t('tab.pdppl'))}</h2><p>${esc(t('pd.intro'))}</p></div>
     <div class="pd-grid"><ol class="obligations">${items}</ol><aside class="timeline"><h3>${esc(t('pd.timelines'))}</h3><ul>${tl}</ul></aside></div>`;
@@ -357,17 +358,19 @@ function renderReport() {
   const ev = currentEval();
   const r = ev.ratings;
   const bt = ev.totals.baseline;
-  const tags = `${b.classification.attributes.map((at) => `<span class="rtag">${at.key}${r[at.key]}</span>`).join('')}<span class="rtag">${esc(L(ev.label))}</span><span class="rtag level-${ev.aggregate || 'none'}">${esc(ev.aggregate ? L(b.classification.aggregate[ev.aggregate]) : t('scope.none'))}</span>`;
+  const tags = `${b.classification.attributes.map((at) => `<span class="rtag">${at.key}${r[at.key]}</span>`).join('')}<span class="rtag">${esc(L(ev.label))}</span>${ev.aggregate ? `<span class="rtag level-${ev.aggregate}">${esc(L(b.classification.aggregate[ev.aggregate]))}</span>` : ''}`;
   const ledger = ev.requirement.baseline ? `<dl class="ledger">
-      <div><dt>${esc(t('rep.baselineDone'))}</dt><dd>${bt.implemented} <span class="of">${esc(t('rep.of'))} ${bt.total}</span>${ev.readiness !== null ? ` <small>(${ev.readiness}%)</small>` : ''}</dd></div>
+      ${ev.readiness !== null ? `<div><dt>${esc(t('mini.readiness'))}</dt><dd>${ev.readiness}%<small>${esc(t('rep.half'))}</small></dd></div>` : ''}
+      <div><dt>${esc(t('rep.baselineDone'))}</dt><dd>${bt.implemented} <span class="of">${esc(t('rep.of'))} ${bt.total}</span></dd></div>
       <div><dt>${esc(t('rep.baselineGaps'))}</dt><dd>${bt.missing + bt.partial}</dd></div>
       <div><dt>${esc(t('rep.shortDomains'))}</dt><dd>${ev.totals.domainsShort}</dd></div>
-      <div><dt>${esc(t('rep.unassessed'))}</dt><dd>${bt.unassessed}</dd></div></dl>` : `<p class="muted">${esc(t('rep.noBaseline'))}</p>`;
+      <div><dt>${esc(t('rep.unassessed'))}</dt><dd>${bt.unassessed}</dd></div></dl>` : '';
   const rows = ev.domains.map((e) => {
     const d = idx.domains.get(e.code);
-    const ok = !e.na && e.baseline.implemented === e.baseline.total && !e.additional.shortfall && (ev.requirement.baseline || !e.baseline.total);
+    const ok = e.baseline.implemented === e.baseline.total && !e.additional.shortfall;
+    const [cls, word] = e.na ? ['na', 'rep.domainNa'] : ok ? ['ok', 'rep.ok'] : ev.requirement.baseline ? ['att', 'rep.attention'] : ['na', 'rep.notRequired'];
     const add = e.additional.required ? `${e.additional.adopted} ${esc(t('rep.of'))} ${e.additional.required}` : `${e.additional.adopted}`;
-    return `<tr><th scope="row"><span class="dcode">${d.code}</span> ${esc(L(d))}</th><td>${e.na ? '' : `<span class="cellbar"><progress max="${Math.max(e.baseline.total, 1)}" value="${e.baseline.implemented + e.baseline.partial / 2}" aria-hidden="true"></progress>${e.baseline.implemented} ${esc(t('rep.of'))} ${e.baseline.total}</span>`}</td><td>${e.na ? '' : add}</td><td class="${e.na ? 'na' : ok ? 'ok' : 'att'}">${esc(e.na ? t('rep.domainNa') : ok ? t('rep.ok') : t('rep.attention'))}</td></tr>`;
+    return `<tr><th scope="row"><span class="dcode">${d.code}</span> ${esc(L(d))}</th><td data-k="${esc(t('rep.col.baseline'))}">${e.na ? '' : `<span class="cellbar"><progress max="${Math.max(e.baseline.total, 1)}" value="${e.baseline.implemented + e.baseline.partial / 2}" aria-hidden="true"></progress>${e.baseline.implemented} ${esc(t('rep.of'))} ${e.baseline.total}</span>`}</td><td data-k="${esc(t('rep.col.additional'))}">${e.na ? '' : add}</td><td class="${cls}">${esc(t(word))}</td></tr>`;
   }).join('');
   const dl = b.deadlines.map((d) => {
     const c = idx.controls.get(d.ref);
@@ -386,8 +389,8 @@ function renderReport() {
   $('#panel-report').innerHTML = `<div class="rep">
     <header class="rep-head"><p class="print-name">${esc(nameOf())}</p><h2>${esc(t('rep.title'))}</h2><p>${esc(t('rep.generated', { date: fmtDate() }))}</p></header>
     <section><h3 class="sr">${esc(t('rep.scope'))}</h3><div class="rtags">${tags}</div><p class="muted">${esc(L(b.classification.rules[ev.requirement.rule]))}</p>${ledger}</section>
-    <section><h3>${esc(t('rep.domains'))}</h3><div class="table-wrap"><table><thead><tr><th scope="col">${esc(t('rep.col.domain'))}</th><th scope="col">${esc(t('rep.col.baseline'))}</th><th scope="col">${esc(t('rep.col.additional'))}</th><th scope="col">${esc(t('rep.col.status'))}</th></tr></thead><tbody>${rows}</tbody></table></div></section>
-    <section><h3>${esc(t('rep.deadlines'))}</h3><div class="table-wrap"><table><tbody>${dl}</tbody></table></div></section>
+    <section><h3>${esc(t('rep.domains'))}</h3><div class="table-wrap"><table class="by-domain"><thead><tr><th scope="col">${esc(t('rep.col.domain'))}</th><th scope="col">${esc(t('rep.col.baseline'))}</th><th scope="col">${esc(t('rep.col.additional'))}</th><th scope="col">${esc(t('rep.col.status'))}</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+    <section><h3>${esc(t('rep.deadlines'))}</h3><div class="table-wrap"><table class="deadlines"><tbody>${dl}</tbody></table></div></section>
     <section><h3>${esc(t('rep.gaps'))}</h3>${gaps ? `<ol class="gaps">${gaps}</ol>` : `<p class="muted">${esc(t('rep.noGaps'))}</p>`}${more}</section>
     <section class="actions"><h3>${esc(t('exp.title'))}</h3><div class="btns">
       <button type="button" class="btn" id="x-xlsx">${esc(t('exp.xlsx'))}</button>
@@ -403,14 +406,14 @@ function renderReport() {
 /* About */
 function renderAbout() {
   const b = state.b;
-  const srcs = b.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(L(s))}</a></li>`).join('');
-  const notes = b.notes.map((n) => `<li><span class="refs">${n.controls.map((c) => `<button type="button" class="chip" data-goto="${c}">${c}</button>`).join('')}</span><p>${esc(L(n))}</p></li>`).join('');
+  const srcs = b.sources.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(L(s)).replace(/PDPPL-\w+/, '<span class="nb">$&</span>')}</a></li>`).join('');
+  const notes = b.notes.map((n) => `<li><span class="refs">${n.controls.map((c) => `<button type="button" class="chip" data-goto="${c}">${c}</button>`).join('')}</span><p>${esc(L(n)).replace(/\b([A-Z]{2}) (?=\d)/g, '$1\u00a0')}</p></li>`).join('');
   $('#panel-about').innerHTML = `<div class="panel-head"><h2>${esc(t('about.title'))}</h2></div>
-    <div class="prose"><p>${esc(t('about.what'))}</p><p>${esc(t('about.how'))}</p><p>${esc(t('about.source'))}</p>
+    <div class="about-grid"><div class="prose"><p>${esc(t('about.what'))}</p><p>${esc(t('about.how'))}</p><p>${esc(t('about.source'))}</p>
     <p class="disclaimer">${esc(t('about.disclaimer'))}</p><p>${esc(t('about.mcp'))}</p>
     <h3>${esc(t('about.nameTitle'))}</h3><p>${esc(t('about.name'))}</p>
-    <h3>${esc(t('about.sources'))}</h3><ul class="sources">${srcs}</ul>
-    <h3>${esc(t('about.notes'))}</h3><ul class="notes">${notes}</ul><p class="muted">${esc(t('about.appendix'))}</p></div>`;
+    <h3>${esc(t('about.sources'))}</h3><ul class="sources">${srcs}</ul></div>
+    <div class="prose"><h3>${esc(t('about.notes'))}</h3><ul class="notes">${notes}</ul><p class="muted">${esc(t('about.appendix'))}</p></div></div>`;
 }
 
 /* Tabs and routing */
@@ -709,7 +712,6 @@ function showDisclaimer() {
   ov.className = 'modal-overlay';
   ov.id = 'disc-overlay';
   ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="disc-title" aria-describedby="disc-body">`
-    + `<div class="modal-edge" aria-hidden="true"></div>`
     + `<div class="modal-inner">`
     + `<h2 class="modal-title" id="disc-title">${esc(t('popup.title'))}</h2>`
     + `<div class="modal-body" id="disc-body"><p>${esc(t('popup.body1'))}</p><p>${esc(t('popup.body2'))}</p></div>`

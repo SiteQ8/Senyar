@@ -29,7 +29,7 @@ GV.SC-06	Planning and due diligence are performed to reduce risks before enterin
 GV.SC-07	The risks posed by a supplier, their products and services, and other third parties are understood, recorded, prioritized, assessed, responded to, and monitored over the course of the relationship
 GV.SC-08	Relevant suppliers and other third parties are included in incident planning, response, and recovery activities
 GV.SC-09	Supply chain security practices are integrated into cybersecurity and enterprise risk management programs, and their performance is monitored throughout the technology product and service life cycle
-GV.SC-10	Cybersecurity supply chain risk management plans include provisions for activities that occur after the conclusion of a partnership or service agreement IDENTIFY (ID): The organization’s current cybersecurity risks are understood
+GV.SC-10	Cybersecurity supply chain risk management plans include provisions for activities that occur after the conclusion of a partnership or service agreement
 ID.AM-01	Inventories of hardware managed by the organization are maintained
 ID.AM-02	Inventories of software, services, and systems managed by the organization are maintained
 ID.AM-03	Representations of the organization’s authorized network communication and internal and external network data flows are maintained
@@ -50,7 +50,7 @@ ID.RA-10	Critical suppliers are assessed prior to acquisition
 ID.IM-01	Improvements are identified from evaluations
 ID.IM-02	Improvements are identified from security tests and exercises, including those done in coordination with suppliers and relevant third parties
 ID.IM-03	Improvements are identified from execution of operational processes, procedures, and activities
-ID.IM-04	Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved PROTECT (PR): Safeguards to manage the organization’s cybersecurity risks are used
+ID.IM-04	Incident response plans and other cybersecurity plans that affect operations are established, communicated, maintained, and improved
 PR.AA-01	Identities and credentials for authorized users, services, and hardware are managed by the organization
 PR.AA-02	Identities are proofed and bound to credentials based on the context of interactions
 PR.AA-03	Users, services, and hardware are authenticated
@@ -72,7 +72,7 @@ PR.PS-06	Secure software development practices are integrated, and their perform
 PR.IR-01	Networks and environments are protected from unauthorized logical access and usage
 PR.IR-02	The organization’s technology assets are protected from environmental threats
 PR.IR-03	Mechanisms are implemented to achieve resilience requirements in normal and adverse situations
-PR.IR-04	Adequate resource capacity to ensure availability is maintained DETECT (DE): Possible cybersecurity attacks and compromises are found and analyzed
+PR.IR-04	Adequate resource capacity to ensure availability is maintained
 DE.CM-01	Networks and network services are monitored to find potentially adverse events
 DE.CM-02	The physical environment is monitored to find potentially adverse events
 DE.CM-03	Personnel activity and technology usage are monitored to find potentially adverse events
@@ -83,7 +83,7 @@ DE.AE-03	Information is correlated from multiple sources
 DE.AE-04	The estimated impact and scope of adverse events are understood
 DE.AE-06	Information on adverse events is provided to authorized staff and tools
 DE.AE-07	Cyber threat intelligence and other contextual information are integrated into the analysis
-DE.AE-08	Incidents are declared when adverse events meet the defined incident criteria RESPOND (RS): Actions regarding a detected cybersecurity incident are taken
+DE.AE-08	Incidents are declared when adverse events meet the defined incident criteria
 RS.MA-01	The incident response plan is executed in coordination with relevant third parties once an incident is declared
 RS.MA-02	Incident reports are triaged and validated
 RS.MA-03	Incidents are categorized and prioritized
@@ -96,7 +96,7 @@ RS.AN-08	An incident’s magnitude is estimated and validated
 RS.CO-02	Internal and external stakeholders are notified of incidents
 RS.CO-03	Information is shared with designated internal and external stakeholders
 RS.MI-01	Incidents are contained
-RS.MI-02	Incidents are eradicated RECOVER (RC): Assets and operations affected by a cybersecurity incident are restored
+RS.MI-02	Incidents are eradicated
 RC.RP-01	The recovery portion of the incident response plan is executed once initiated from the incident response process
 RC.RP-02	Recovery actions are selected, scoped, prioritized, and performed
 RC.RP-03	The integrity of backups and other restoration assets is verified before using them for restoration
@@ -104,4 +104,4 @@ RC.RP-04	Critical mission functions and cybersecurity risk management are consid
 RC.RP-05	The integrity of restored assets is verified, systems and services are restored, and normal operating status is confirmed
 RC.RP-06	The end of incident recovery is declared based on criteria, and incident-related documentation is completed
 RC.CO-03	Recovery activities and progress in restoring operational capabilities are communicated to designated internal and external stakeholders
-RC.CO-04	Public updates on incident recovery are shared using approved methods and messaging Table 2 contains a notional illustration of the CSF Tiers discussed in Sec. 3. The Tiers characterize the rigor of an organization’s cybersecurity risk governance practices (GOVERN) and cybersecurity risk management practices (IDENTIFY, PROTECT, DETECT, RESPOND, and RECOVER).
+RC.CO-04	Public updates on incident recovery are shared using approved methods and messaging

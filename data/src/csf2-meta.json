@@ -3,7 +3,7 @@
     { "id": "GV", "en": "Govern", "ar": "الحوكمة" },
     { "id": "ID", "en": "Identify", "ar": "التحديد" },
     { "id": "PR", "en": "Protect", "ar": "الحماية" },
-    { "id": "DE", "en": "Detect", "ar": "الاكتشاف" },
+    { "id": "DE", "en": "Detect", "ar": "الكشف" },
     { "id": "RS", "en": "Respond", "ar": "الاستجابة" },
     { "id": "RC", "en": "Recover", "ar": "التعافي" }
   ],

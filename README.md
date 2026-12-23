@@ -1,21 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="Senyar">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Senyar | سنيار
 
-# Senyar | سنيار
+<!-- film -->
+![Ten seconds of Senyar: an invented organisation rates its data and learns what applies, records what it does about the two-hour rule, then opens the report](docs/about/flow-en.gif)
 
-A working register for Qatar's National Information Assurance Standard v2.1 (NIA), issued by the National Cyber Security Agency (NCSA). Rate a scope, work through the 356 controls, see what the Standard asks for at your classification, and export a Statement of Applicability. It runs in the browser in Arabic and English, and comes with an MCP server.
+Every control of Qatar’s National Information Assurance Standard in plain words. See which ones apply to you and record how far you have come.
 
-Open it at **https://senyar.3li.info**
+**[Open it](https://senyar.3li.info/)** | [How it works](https://senyar.3li.info/about/en/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
-[بالعربية](#بالعربية)
-
-![The register in Arabic: the scope ratings, the list of domains and the controls](media/register-ar.png)
+This is version 2.1 of the Standard (NIA), issued by the National Cyber Security Agency (NCSA) in May 2023. Senyar runs in the browser, in Arabic and English, and comes with an MCP server.
 
 ## How to use it
 
@@ -50,7 +43,7 @@ The aggregate level (Low, Medium, High) comes from the policy's matrix and sets 
 | NIA Standard v2.1, NCSA, May 2023 | Control numbers, baseline marks, structure, page numbers |
 | National Data Classification Policy v3.0, NCSA | Labels, aggregate matrix, Arabic terms |
 | Law No. 13 of 2016 (PDPPL), English text published by NCSA | Duties and fines |
-| PDPPL-02050217E, NCSA breach notification guideline | The 72 hour window |
+| PDPPL-02050217E, NCSA breach notification guideline | The 72-hour window |
 | NIST CSF 2.0 (CSWP 29) | Subcategory outcomes |
 | ISO/IEC 27001:2022 | Clause and control numbers and titles |
 
@@ -94,7 +87,10 @@ The site saves assessments as JSON, and `nia_gap_report` reads the same format:
   "schema": "nia-assessment/1",
   "ratings": { "C": 2, "I": 1, "A": 1 },
   "domains": { "VL": { "na": true, "note": "No virtualization in scope" } },
-  "controls": { "IM 8": { "status": "implemented", "note": "Runbook section 4" }, "IG 5": { "adopted": true, "status": "partial" } }
+  "controls": {
+    "IM 8": { "status": "implemented", "note": "Runbook section 4" },
+    "IG 5": { "adopted": true, "status": "partial" }
+  }
 }
 ```
 
@@ -119,14 +115,22 @@ Senyar (سنيار) is a word from the seafaring heritage of the Arabian Gulf, s
 
 <div dir="rtl">
 
-سنيار سجل عمل لمعيار تأمين المعلومات الوطنية الإصدار 2.1 الصادر عن الوكالة الوطنية للأمن السيبراني في دولة قطر، ومعه ما يقابل المعيار في ISO/IEC 27001:2022 وNIST CSF 2.0، والتزامات قانون حماية خصوصية البيانات الشخصية.
+<!-- film-ar -->
+![عشر ثوان من سنيار، جهة مختلقة تصنف بياناتها فتعرف ما يلزمها، وتسجل ما فعلته في مهلة الساعتين، ثم تفتح التقرير](docs/about/flow.gif)
+
+ضوابط معيار تأمين المعلومات الوطنية في قطر كلها ملخصة بالعربية، تعرف منها ما يلزمك وتسجل أين وصلت فيه.
+
+**[افتحها](https://senyar.3li.info/)** | [شرحها](https://senyar.3li.info/about/)
+<!-- /film-ar -->
+
+المعيار هنا هو الإصدار 2.1 الصادر عن الوكالة الوطنية للأمن السيبراني في مايو 2023، ومعه ما يقابله في ISO/IEC 27001:2022 وNIST CSF 2.0 والتزامات قانون حماية خصوصية البيانات الشخصية، ويعمل سنيار في المتصفح ومعه خادم MCP.
 
 ### كيف تستخدمه
 
 1. صنف النطاق بحسب السرية والنزاهة والتوفر، فيظهر وسم السرية والمستوى الإجمالي وما يلزمك من الضوابط الأساسية والإضافية.
 2. راجع الضوابط وعددها 356، ولكل منها ملخص بالعربية والإنجليزية وشرط انطباقه إن وجد ورابط صفحته في النص الرسمي، ثم سجل حالته ودليلك عليه.
 3. اقرأ تقرير الجاهزية، وفيه الفجوات بترتيب أهميتها والالتزامات التي لها مهل محددة.
-4. صدر بيان قابلية التطبيق في ملف Excel، أو اطبع التقرير، أو احفظ التقييم في ملف لتفتحه لاحقا.
+4. استخرج بيان قابلية التطبيق في ملف Excel، أو اطبع التقرير، أو احفظ التقييم في ملف لتفتحه لاحقا.
 
 ويبقى كل ما تكتبه في متصفحك، فلا حسابات ولا تتبع، ولا يخرج التقييم من جهازك إلا إذا صدرته.
 
@@ -134,10 +138,10 @@ Senyar (سنيار) is a word from the seafaring heritage of the Arabian Gulf, s
 
 يؤخذ المستوى الإجمالي من مصفوفة سياسة تصنيف البيانات الوطنية، ثم تطبق قواعد القسم 2.3 من المعيار، وهي:
 
-- المستوى 0 في المحددات الثلاثة لا تلزم معه ضوابط أساسية
-- المستوى 1 تلزم معه الضوابط الأساسية كلها
-- المستوى 2 يضاف إليها ضابط إضافي واحد على الأقل في كل مجال منطبق
-- المستوى 3 فأعلى يضاف إليها ضابطان إضافيان على الأقل في كل مجال منطبق
+- عند المستوى 0 في المحددات الثلاثة لا تلزم ضوابط أساسية
+- عند المستوى 1 تلزم الضوابط الأساسية كلها
+- عند المستوى 2 يضاف إليها ضابط إضافي واحد على الأقل في كل مجال منطبق
+- عند المستوى 3 فأعلى يضاف إليها ضابطان إضافيان على الأقل في كل مجال منطبق
 
 ### المصادر
 
@@ -146,43 +150,25 @@ Senyar (سنيار) is a word from the seafaring heritage of the Arabian Gulf, s
 </div>
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-Senyar is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+The two-hour and 72-hour limits are in the chapter on incident response of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/), and the classification levels are in the chapter on data protection. When a new version of the Standard comes out, a script compares it with the register control by control, and I know what to change in the book.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When a new version of the standard is issued, a script compares it control by control with the structure kept here, and the differences show what to revise in the book. It adds:
-
-- The 356 controls of the Qatari standard and when each one applies (chapter 4, Laws, Regulations, and Standards)
-- How Qatar classifies data and what each level asks for (chapter 10, Data Protection and Privacy Engineering)
-- The duties and fines in Qatar's personal data privacy law (chapter 10, Data Protection and Privacy Engineering)
-- Reporting deadlines in Qatar: two hours for a critical incident, 72 for a data breach (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-
-The [About page](https://senyar.3li.info/about/en/) shows where each of these lands in the book.
+Senyar is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## في كتابي
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-سنيار سجل عمل لمن يطبق معيار تأمين المعلومات الوطنية في دولة قطر، وفيه ضوابط المعيار كلها بالعربية والإنجليزية.
+مهلتا الساعتين و72 ساعة في فصل الاستجابة للحوادث من كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، ودرجات التصنيف في فصل أمن البيانات، وإذا صدرت نسخة جديدة من المعيار قارنها برنامج بما عندي ضابطا ضابطا، فأعرف ما أغيره في الكتاب.
 
-أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
-
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
-
-إذا صدرت نسخة جديدة من المعيار قارنها برنامج الفحص بهيكله المحفوظ هنا ضابطا ضابطا، فيظهر ما يجب أن يتغير في الكتاب.
-
-- ضوابط المعيار القطري وعددها 356، ومتى يلزم كل منها (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- مستويات تصنيف البيانات في قطر وما يلزم عند كل مستوى (الفصل 11، أمن البيانات والخصوصية)
-- التزامات قانون حماية خصوصية البيانات الشخصية القطري وغراماته (الفصل 11، أمن البيانات والخصوصية)
-- مهل الإبلاغ في قطر، ساعتان للحادث الحرج و72 ساعة لخرق البيانات (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-
-في [صفحة عن الأداة](https://senyar.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+سنيار من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 

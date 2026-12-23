@@ -8,7 +8,7 @@ The repository does not reproduce NCSA's wording. It uses control identifiers, b
 
 ## Law No. 13 of 2016 on Protecting Personal Data Privacy
 
-The PDPPL obligations are summaries written by this project from the English text NCSA publishes. The Arabic text in the Official Gazette is authoritative. The 72 hour notification window comes from NCSA's guideline PDPPL-02050217E.
+The PDPPL obligations are summaries written by this project from the English text NCSA publishes. The Arabic text in the Official Gazette is authoritative. The 72-hour notification window comes from NCSA's guideline PDPPL-02050217E.
 
 ## NIST Cybersecurity Framework 2.0
 
@@ -18,6 +18,6 @@ The subcategory outcomes are taken from NIST CSWP 29, a work of the United State
 
 Clauses and Annex A controls are referenced by number and title only, for identification. The standard itself is available from ISO.
 
-## Readex Pro
+## Typefaces
 
-The Readex Pro typeface is used under the SIL Open Font License 1.1. See `docs/fonts/OFL.txt`.
+Cairo, Archivo and Fira Mono are used under the SIL Open Font License 1.1. See `docs/about/fonts/OFL.txt`.
