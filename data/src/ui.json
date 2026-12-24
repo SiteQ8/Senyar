@@ -480,8 +480,8 @@
     "ar": "اكتمل تحميل التقييم"
   },
   "flash.cleared": {
-    "en": "Assessment cleared",
-    "ar": "مسح التقييم"
+    "en": "The assessment is empty now",
+    "ar": "التقييم فارغ الآن"
   },
   "xl.soa": {
     "en": "SoA",
